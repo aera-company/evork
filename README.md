@@ -8,7 +8,7 @@ Tudo aqui é conceito: as imagens e os vídeos foram gerados por IA, não são f
 
 | Pasta | Conteúdo |
 |---|---|
-| `LANDING/` | Site em Next.js 16. Home em seis cenas (V02), catálogo e página do EVORK 01. Ver `LANDING/README.md` e `LANDING/docs/V02_STRUCTURE.md` |
+| `LANDING/` | Site em Next.js 16. Home em cenas (V02 director's cut), catálogo e página do EVORK 01. Ver `LANDING/docs/V02_DIRECTORS_CUT.md` e `LANDING/docs/V02_STRUCTURE.md` |
 | `BRAND/` | Brand System V01, wordmark, tokens e styleframes |
 | `MOTION/` | Handoff do filme da marca e o projeto Remotion do filme da hero (`MOTION/hero-film`) |
 | `ASSETS/` | Pacote original de renders conceituais e, em `v2/`, as imagens e clipes gerados para a V02 |

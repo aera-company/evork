@@ -40,5 +40,5 @@ export const slots = {
 
 export type SlotKey = SlotName;
 
-/** Slot labels are on by default (structure review). NEXT_PUBLIC_SHOW_SLOTS=0 hides them for a presentation. */
-export const showSlots = process.env.NEXT_PUBLIC_SHOW_SLOTS !== "0";
+/** Slot labels are off on the published site. NEXT_PUBLIC_SHOW_SLOTS=1 shows what media is still pending. */
+export const showSlots = process.env.NEXT_PUBLIC_SHOW_SLOTS === "1";

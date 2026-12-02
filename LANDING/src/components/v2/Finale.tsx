@@ -16,6 +16,11 @@ import { SlotTag } from "./SlotTag";
  */
 // the three bands of the E in the 78x100 monogram box: [y0, right edge at y0]
 const BANDS: [number, number][] = [[0, 78], [38, 64], [76, 78]];
+/** bone to signal orange as the particles settle (t from 0 to 1) */
+const mix = (t: number) => {
+  const k = Math.max(0, Math.min(1, (t - 0.55) / 0.45));
+  return `rgb(${Math.round(248 + (255 - 248) * k)},${Math.round(246 + (107 - 246) * k)},${Math.round(241 + (24 - 241) * k)})`;
+};
 const inMark = (x: number, y: number) =>
   BANDS.some(([y0, xr]) => y >= y0 && y <= y0 + 24 && x >= 0 && x <= xr - ((y - y0) / 24) * 7.4);
 
@@ -71,7 +76,8 @@ export function Finale({ locale, t }: { locale: Locale; t: Dictionary }) {
         }
         p.x += (tx - p.x) * (still ? 1 : 0.035 + g * 0.09);
         p.y += (ty - p.y) * (still ? 1 : 0.035 + g * 0.09);
-        ctx.fillStyle = p.hot ? "#ff6b18" : "rgba(248,246,241,0.86)";
+        // the monogram arrives in bone and settles in signal orange; a few sparks stay light
+        ctx.fillStyle = p.hot ? "rgba(248,246,241,0.9)" : mix(g);
         ctx.fillRect(p.x, p.y, p.s, p.s);
       }
       if (!still && visible) raf = requestAnimationFrame(draw);

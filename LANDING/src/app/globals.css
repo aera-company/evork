@@ -506,6 +506,12 @@ img {
 .site-footer {
   padding: clamp(56px, 8vw, 120px) 0 28px;
 }
+.wm--accent .wm__band {
+  transition: fill 700ms var(--ease-evolve) calc(280ms + var(--i) * 160ms);
+}
+[data-in="true"] > .wm--accent .wm__band {
+  fill: var(--orange);
+}
 .site-footer__mark svg {
   display: block;
   width: 100%;

@@ -10,20 +10,21 @@ import { SlotTag } from "./SlotTag";
 
 /**
  * Scene 5. The product as an event, then the material behind it.
- * On black, the garment exists only as a woven grid. It fills in from the
- * hem up while colour floods the stage. It shows its three views, the
+ * On black, the garment exists only as a mesh. Scrolling weaves it: the
+ * weaving take is scrubbed frame by frame until the cloth is whole, then
+ * colour floods the stage. It shows its three views, the
  * colours change cloth and stage together, and then the camera goes through
  * the cloth: weave, then fiber. Garment, weave, fiber stays the signature.
  *
  * Three still views, not a turntable: slot V2_PRODUCT_TURN replaces them.
  */
 export const PRODUCT = {
-  birth: [0.03, 0.17],
-  flood: [0.09, 0.22],
-  priceIn: 0.17,
-  rear: 0.25,
-  perspective: 0.35,
-  featuresIn: 0.4,
+  birth: [0.02, 0.2], // the scroll weaves the garment: frame sequence scrubbed over this range
+  flood: [0.17, 0.28],
+  priceIn: 0.2,
+  rear: 0.28,
+  front: 0.36,
+  featuresIn: 0.41,
   uiOut: [0.54, 0.6],
   pushIn: [0.57, 0.75],
   maxScale: 14,
@@ -32,6 +33,10 @@ export const PRODUCT = {
   toFiber: [0.87, 0.95],
 } as const;
 
+/** The weaving take as stills (public/media/v2/weave), drawn to a canvas by scroll position. */
+const FRAMES = 85;
+const frameSrc = (i: number) => `/media/v2/weave/f_${String(i + 1).padStart(3, "0")}.webp`;
+
 const FLOOD: Record<ColorId, string> = { orange: "#ff6b18", carbon: "#5d646c", navy: "#2b49ad", graphite: "#959ba1" };
 const MACRO: Record<ColorId, string> = {
   orange: "none",
@@ -39,19 +44,20 @@ const MACRO: Record<ColorId, string> = {
   navy: "hue-rotate(205deg) saturate(0.85) brightness(0.72)",
   graphite: "grayscale(1) brightness(0.95)",
 };
-const ORDER: ViewId[] = ["front", "rear", "perspective"];
+const ORDER: ViewId[] = ["perspective", "rear", "front"];
 
 export function ProductScene({ locale, t }: { locale: Locale; t: Dictionary }) {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const rig = useRef<HTMLDivElement>(null);
-  const wire = useRef<HTMLDivElement>(null);
+  const seq = useRef<HTMLCanvasElement>(null);
+  const frames = useRef<(HTMLImageElement | undefined)[]>([]);
   const flood = useRef<HTMLDivElement>(null);
   const ui = useRef<HTMLDivElement>(null);
   const macro = useRef<HTMLDivElement>(null);
   const weave = useRef<HTMLDivElement>(null);
   const fiber = useRef<HTMLDivElement>(null);
-  const [view, setView] = useState<ViewId>("front");
+  const [view, setView] = useState<ViewId>("perspective");
   const [color, setColor] = useState<ColorId>("orange");
   const [prev, setPrev] = useState<ColorId>("orange");
   const p5 = t.v2.product;
@@ -67,6 +73,16 @@ export function ProductScene({ locale, t }: { locale: Locale; t: Dictionary }) {
       ([e]) => {
         if (!e.isIntersecting) return;
         io.disconnect();
+        if (!prefersReducedMotion())
+          for (let i = 0; i < FRAMES; i++) {
+            const im = new Image();
+            im.decoding = "async";
+            im.onload = () => {
+              frames.current[i] = im;
+              if (i === 0) seq.current?.getContext("2d")?.drawImage(im, 0, 0);
+            };
+            im.src = frameSrc(i);
+          }
         (["carbon", "navy", "graphite"] as ColorId[]).forEach((c) =>
           views.forEach((v) => {
             const im = new Image();
@@ -82,9 +98,10 @@ export function ProductScene({ locale, t }: { locale: Locale; t: Dictionary }) {
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
-    const sec = section.current!, st = stage.current!, rg = rig.current!, wi = wire.current!, fl = flood.current!, u = ui.current!;
+    const sec = section.current!, st = stage.current!, rg = rig.current!, cv = seq.current!, fl = flood.current!, u = ui.current!;
+    const ctx = cv.getContext("2d");
     const ma = macro.current!, we = weave.current!, fi = fiber.current!;
-    let last = -1, curView: ViewId = "front";
+    let last = -1, drawn = -1, curView: ViewId = "perspective";
     const flags: Record<string, boolean> = {};
     const flag = (k: string, on: boolean) => {
       if (flags[k] !== on) {
@@ -100,13 +117,22 @@ export function ProductScene({ locale, t }: { locale: Locale; t: Dictionary }) {
       if (Math.abs(p - last) < 0.0004) return;
       last = p;
 
-      // 1. birth: the woven grid fills in from the hem, colour floods the stage
-      const b = easeInOut(range(p, PRODUCT.birth[0], PRODUCT.birth[1]));
-      rg.style.setProperty("--b", b.toFixed(4));
-      wi.style.opacity = String(1 - easeOut(range(p, PRODUCT.birth[0] + 0.05, PRODUCT.birth[1] + 0.02)));
+      // 1. birth: scrolling weaves the mesh into cloth. The finished garment (same view,
+      //    same place) dissolves in over the last frames and takes over from the canvas.
+      const b = range(p, PRODUCT.birth[0], PRODUCT.birth[1]);
+      let fr = Math.min(FRAMES - 1, Math.round(b * (FRAMES - 1)));
+      while (fr > 0 && !frames.current[fr]) fr--; // nearest frame already loaded
+      const im = frames.current[fr];
+      if (im && fr !== drawn && ctx) {
+        drawn = fr;
+        ctx.drawImage(im, 0, 0);
+      }
+      const hand = easeInOut(range(b, 0.86, 1));
+      rg.style.setProperty("--seq", String(1 - hand));
+      rg.style.setProperty("--skin", String(hand));
 
       // 2. views: front, rear, perspective
-      const v: ViewId = p >= PRODUCT.perspective ? "perspective" : p >= PRODUCT.rear ? "rear" : "front";
+      const v: ViewId = p >= PRODUCT.front ? "front" : p >= PRODUCT.rear ? "rear" : "perspective";
       if (v !== curView) {
         curView = v;
         setView(v);
@@ -158,8 +184,8 @@ export function ProductScene({ locale, t }: { locale: Locale; t: Dictionary }) {
       >
         <div ref={flood} className="ps__flood" aria-hidden="true" />
 
-        <div ref={rig} className="ps__rig" style={{ "--b": 1 } as CSSProperties}>
-          <div ref={wire} className="ps__wire" aria-hidden="true" style={{ "--cut": `url(${src(views[0].asset, "orange")})` } as CSSProperties} />
+        <div ref={rig} className="ps__rig">
+          <canvas ref={seq} className="ps__seq" width={1280} height={720} aria-hidden="true" />
           <div className="ps__skin ps__skin--under" aria-hidden="true">
             {views.map((v) => (
               // eslint-disable-next-line @next/next/no-img-element

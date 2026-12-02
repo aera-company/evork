@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Wordmark";
+import { Reveal } from "@/components/ui/Reveal";
 import type { Dictionary, Locale } from "@/content/i18n";
 
 export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
@@ -7,9 +8,10 @@ export function Footer({ locale, t }: { locale: Locale; t: Dictionary }) {
   return (
     <footer className="site-footer t-deep">
       <div className="wrap">
-        <div className="site-footer__mark" aria-hidden="true">
-          <Wordmark />
-        </div>
+        {/* closing gesture: as the footer arrives, the three bands of the E light up in signal orange */}
+        <Reveal className="site-footer__mark">
+          <Wordmark accent aria-hidden="true" title="" />
+        </Reveal>
         <div className="site-footer__grid">
           <div>
             <p className="lead">Work evolved.</p>

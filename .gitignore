@@ -9,6 +9,7 @@ out/
 !.env.example
 
 # material de terceiros ou interno: fica só na máquina
+*.mp3
 HUMAN/
 REFERENCES/
 new-3d-landbase/

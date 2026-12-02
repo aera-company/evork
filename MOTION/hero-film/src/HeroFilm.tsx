@@ -8,7 +8,7 @@ const ORANGE = "#ff6b18";
 const BONE = "#f8f6f1";
 
 /** One shot: always moving. A slow push (or pull) around a focus point, plus the clip's own motion. */
-const ShotView = ({ shot, fade = 0, vertical = false }: { shot: Shot; fade?: number; vertical?: boolean }) => {
+export const ShotView = ({ shot, fade = 0, vertical = false }: { shot: Shot; fade?: number; vertical?: boolean }) => {
   const f = useCurrentFrame();
   const [z0, z1] = shot.zoom ?? [1, 1.04];
   const [fx, fy] = shot.focus ?? [50, 50];
@@ -22,6 +22,14 @@ const ShotView = ({ shot, fade = 0, vertical = false }: { shot: Shot; fade?: num
   const out = shot.whipOut ? interpolate(f, [shot.dur - W, shot.dur], [0, 1], { extrapolateLeft: "clamp", easing: Easing.in(Easing.cubic) }) : 0;
   const inn = shot.whipIn ? interpolate(f, [0, W], [1, 0], { extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) }) : 0;
   const whip = out - inn; // -1 arriving from the right, +1 leaving to the left
+  // pan: photographs travel into place instead of just scaling
+  const ease = { extrapolateRight: "clamp" as const, easing: Easing.out(Easing.poly(4)) };
+  const px = shot.pan ? interpolate(f, [0, Math.max(8, shot.dur)], [shot.pan[0], 0], ease) : 0;
+  const py = shot.pan ? interpolate(f, [0, Math.max(8, shot.dur)], [shot.pan[1], 0], ease) : 0;
+  // a kick also shakes the frame for four frames
+  const amp = shot.kick ? interpolate(f, [0, 5], [9, 0], { extrapolateRight: "clamp" }) : 0;
+  const sx = Math.sin(f * 12.9898) * amp;
+  const sy = Math.cos(f * 78.233) * amp * 0.6;
   const whipAmt = Math.abs(whip);
   // dissolve in over the previous shot (calm loop only)
   const opacity = fade ? interpolate(f, [0, fade], [0, 1], { extrapolateRight: "clamp" }) : 1;
@@ -33,18 +41,38 @@ const ShotView = ({ shot, fade = 0, vertical = false }: { shot: Shot; fade?: num
     <AbsoluteFill style={{ backgroundColor: fade ? "transparent" : "#050607", overflow: "hidden", opacity }}>
       <AbsoluteFill
         style={{
-          transform: `translateX(${-whip * 46}%) scaleX(${1 + whipAmt * 0.5}) scale(${scale * jolt})`,
-          transformOrigin: `${fx}% ${fy}%`,
+          transform: `translate(${sx}px, ${sy}px) translateX(${-whip * 46 + px}%) translateY(${py}%) scaleX(${1 + whipAmt * 0.5}) scale(${scale * jolt})`,
+          transformOrigin: `${vertical ? 50 : fx}% ${fy}%`,
           filter: `brightness(${kick * (shot.dim ?? 1)}) blur(${whipAmt * 26}px)`,
         }}
       >
-        {isVideo ? (
+        {shot.panels ? (
+          // editorial split: equal vertical strips, each one wiping in two frames after the last
+          <AbsoluteFill style={{ flexDirection: vertical ? "column" : "row", gap: 6, backgroundColor: "#050607" }}>
+            {shot.panels.map((src, i) => {
+              const open = interpolate(f, [i * 2, i * 2 + 5], [100, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.poly(4)) });
+              // each strip keeps settling after it opens, so the split never sits still
+              const inner = interpolate(f, [i * 2, shot.dur], [1.16, 1.0], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.poly(3)) });
+              return (
+                <div key={src} style={{ flex: 1, overflow: "hidden", position: "relative", clipPath: vertical ? `inset(0 ${i % 2 ? open : 0}% 0 ${i % 2 ? 0 : open}%)` : `inset(${i % 2 ? 0 : open}% 0 ${i % 2 ? open : 0}% 0)` }}>
+                  <Img src={staticFile(src)} style={{ ...media, objectPosition: shot.panelFocus?.[i] ?? "50% 40%", transform: `scale(${inner})` }} />
+                </div>
+              );
+            })}
+          </AbsoluteFill>
+        ) : shot.framed ? (
+          <>
+            <Img src={staticFile(shot.src)} style={{ ...media, filter: "blur(46px) brightness(0.5) saturate(1.1)", transform: "scale(1.25)" }} />
+            <Img src={staticFile(shot.src)} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "contain" }} />
+          </>
+        ) : isVideo ? (
           <OffthreadVideo src={staticFile(shot.src)} startFrom={Math.round((shot.start ?? 0) * FPS)} playbackRate={shot.rate ?? 1} muted style={media} />
         ) : (
           <Img src={staticFile(shot.src)} style={media} />
         )}
       </AbsoluteFill>
-      {shot.hud && <HudView hud={shot.hud} dur={shot.dur} />}
+      {/* the tracking box is laid out for 16:9; the vertical cut goes without it */}
+      {shot.hud && !vertical && <HudView hud={shot.hud} dur={shot.dur} />}
     </AbsoluteFill>
   );
 };
@@ -91,7 +119,7 @@ const HudView = ({ hud, dur }: { hud: Hud; dur: number }) => {
 };
 
 /** Film grain and a soft vignette, so stills and clips from different sources sit in one picture. */
-const Finish = () => {
+export const Finish = () => {
   const f = useCurrentFrame();
   return (
     <>

@@ -37,6 +37,14 @@ export type Shot = {
   flip?: boolean;
   /** vertical render only: horizontal centre of the crop, in % of the visible (already mirrored) frame */
   vx?: number;
+  /** portrait still: shown whole at full height over a blurred, darkened copy of itself */
+  framed?: boolean;
+  /** editorial split: several stills side by side, revealed one after another */
+  panels?: string[];
+  /** per panel: where each strip looks, CSS object-position */
+  panelFocus?: string[];
+  /** the frame travels from this offset (in % of the frame) to rest, with the same snap as the zoom */
+  pan?: [number, number];
 };
 
 /** Jump cut: the same moment shown in steps, each one closer. Reads as energy, not as new shots. */

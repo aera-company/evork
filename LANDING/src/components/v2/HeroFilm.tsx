@@ -5,6 +5,7 @@ import { Wordmark } from "@/components/brand/Wordmark";
 import { asset } from "@/content/assets";
 import type { Dictionary } from "@/content/i18n";
 import { slots, type Slot } from "@/content/slots";
+import { FilmButton } from "./FilmButton";
 import { LazyVideo } from "./LazyVideo";
 import { SlotTag } from "./SlotTag";
 
@@ -75,7 +76,11 @@ export function HeroFilm({ t }: { t: Dictionary }) {
           <span className="v2hero__slash" aria-hidden="true" />
           <span className="v2hero__line">{h.line}</span>
         </h1>
-        <p className="v2hero__sub">{h.sub}</p>
+        <p className="v2hero__sub">
+          {h.sub}
+          <span>{h.sub2}</span>
+        </p>
+        <FilmButton label={h.film} close={h.filmClose} src="/media/v2/teaser.mp4" srcMobile="/media/v2/teaser-vertical.mp4" poster="/media/v2/teaser-poster.webp" />
       </div>
 
       <div className="v2hero__foot data">

@@ -33,4 +33,6 @@ Duas composições, decisão do Tiago: a hero do site pede calma, o corte rápid
 - **`HeroLoop`** (`src/hero.ts`): loop calmo para a hero. Quatro planos longos com fusão: fios viram trama, a malha é tecida, o trabalhador entra na luz, segue para a planta. 12 s. Render: `npx remotion render src/index.ts HeroLoop out/hero-loop-calm.mp4 --codec h264 --crf 20 --muted`
 - **`HeroFilm`** (`src/timeline.ts`): corte rápido, cerca de 36 cortes em 11,4 s, abre com o take da trama inteiro em 5x. Base do teaser com trilha. Último render: `out/hero-film-cut06.mp4`.
 
+- **`Teaser`** (`src/teaserCut.ts`, `src/Teaser.tsx`): filme de campanha com trilha, 32 s. Usa os últimos 32 s de "Mechanical Revelation" (3:19,85 a 3:51,9), que já têm arco de trailer: três batidas fortes, groove, pico e batida final. Andamento 132,45 BPM; `B(k)` converte batida em quadro e todo corte cai em batida ou meia batida. História: fiber, weave, garment, work. Regra desde o corte 02: nenhuma imagem volta. Corte 03 usa as dez fotos editoriais de `ASSETS/v2/editorial`. Render: `npx remotion render src/index.ts Teaser out/evork-teaser-cut01.mp4 --codec h264 --crf 18`
+
 Regra: mostrar o vídeo ao Tiago antes de subir para o site.

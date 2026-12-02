@@ -7,11 +7,14 @@ import type { SVGProps } from "react";
  * on the same diagonal as the V and the legs of R and K.
  * Geometry mirrors BRAND/wordmarks/evork-wordmark-a-band.svg.
  */
-export function Wordmark({ title = "EVORK", ...props }: SVGProps<SVGSVGElement> & { title?: string }) {
+export function Wordmark({ title = "EVORK", accent = false, ...props }: SVGProps<SVGSVGElement> & { title?: string; accent?: boolean }) {
   return (
-    <svg viewBox="0 0 520 100" fill="currentColor" role="img" aria-label={title} {...props}>
+    <svg viewBox="0 0 520 100" fill="currentColor" role="img" aria-label={title} {...props} className={`${props.className ?? ""}${accent ? " wm--accent" : ""}`}>
       <g>
-        <path d="M0 0h78l-7.4 24H0zM0 38h64l-7.4 24H0zM0 76h78l-7.4 24H0z" />
+        {/* the E is the monogram: with `accent` its three bands can take the signal orange (see .wm--accent) */}
+        <path className="wm__band" style={{ "--i": 0 } as React.CSSProperties} d="M0 0h78l-7.4 24H0z" />
+        <path className="wm__band" style={{ "--i": 1 } as React.CSSProperties} d="M0 38h64l-7.4 24H0z" />
+        <path className="wm__band" style={{ "--i": 2 } as React.CSSProperties} d="M0 76h78l-7.4 24H0z" />
         <path d="M84 0h28l22 64 22-64h28l-36 100h-28z" />
         <path
           fillRule="evenodd"

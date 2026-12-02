@@ -13,22 +13,25 @@ import { SlotTag } from "./SlotTag";
  * then flies past the camera, leaving the sentence alone on black.
  * Preview crops are used as small tiles only, capped at their native width.
  */
-type Tile = { id: string; x: number; y: number; w: number; d: number; r: string; m?: boolean };
+type Tile = { src: string; x: number; y: number; w: number; d: number; r: string; m?: boolean; pos?: string };
 // x, y: centre of the tile in % of the stage. w: width in vw. d: depth (parallax and exit speed).
+// Campaign photographs (ASSETS/v2/editorial), cropped by the tile: pos keeps the subject in frame.
+const E = "/media/v2/editorial/";
 const TILES: Tile[] = [
-  { id: "EVK_09_THE_HUMAN", x: 13, y: 22, w: 15, d: 0.7, r: "4 / 3", m: true },
-  { id: "EVK_13_OFFSHORE_SCALE", x: 36, y: 12, w: 12, d: 1.3, r: "5 / 4" },
-  { id: "EVK_05_FABRIC_ARCHITECTURE", x: 85, y: 19, w: 16, d: 1.0, r: "4 / 3", m: true },
-  { id: "EVK_ALT_06_FRONT_WITH_BOOTS", x: 8, y: 66, w: 11, d: 1.5, r: "3 / 4" },
-  { id: "EVK_06_FIBER_STRUCTURE", x: 93, y: 73, w: 9, d: 0.6, r: "1 / 1", m: true },
-  { id: "EVK_11_MOVEMENT", x: 28, y: 86, w: 13, d: 0.9, r: "3 / 2", m: true },
-  { id: "EVK_08_CONSTRUCTION_DETAIL", x: 64, y: 90, w: 10, d: 1.4, r: "1 / 1" },
-  { id: "EVK_12_THE_TEAM", x: 79, y: 88, w: 14, d: 0.8, r: "4 / 3" },
-  { id: "EVK_03_PRODUCT_REAR", x: 63, y: 9, w: 8, d: 1.7, r: "3 / 4" },
+  { src: `${E}E03_ZIP_HANDS.webp`, x: 13, y: 22, w: 17, d: 0.7, r: "4 / 3", m: true },
+  { src: `${E}E10_RAIL.webp`, x: 36, y: 11, w: 13, d: 1.3, r: "5 / 4", pos: "20% 50%" },
+  { src: `${E}E04_SLEEVE.webp`, x: 85, y: 19, w: 17, d: 1.0, r: "4 / 3", m: true },
+  { src: `${E}E02_BACK_FLASH.webp`, x: 8, y: 66, w: 12, d: 1.5, r: "3 / 4", pos: "76% 50%" },
+  { src: "/media/evk/EVK_06_FIBER_STRUCTURE.webp", x: 93, y: 73, w: 9, d: 0.6, r: "1 / 1", m: true },
+  { src: `${E}E07_MOTION.webp`, x: 28, y: 86, w: 15, d: 0.9, r: "3 / 2", m: true, pos: "80% 50%" },
+  { src: `${E}E09_STILL_LIFE.webp`, x: 64, y: 90, w: 11, d: 1.4, r: "1 / 1", pos: "40% 50%" },
+  { src: `${E}E08_NAVY.webp`, x: 79, y: 88, w: 13, d: 0.8, r: "4 / 3", pos: "66% 50%" },
+  { src: "/media/evk/EVK_05_FABRIC_ARCHITECTURE.webp", x: 63, y: 9, w: 8, d: 1.7, r: "3 / 4" },
 ];
 const CENTRE = ["EVK_01_HERO_PRODUCT", "EVK_05_FABRIC_ARCHITECTURE", "EVK_02_PRODUCT_PERSPECTIVE"];
+const POSTERS = [`${E}E01_LOW_ANGLE.webp`, `${E}E03_ZIP_HANDS.webp`, "/media/evk/EVK_05_FABRIC_ARCHITECTURE.webp"];
 
-export function Manifesto({ locale, t }: { locale: Locale; t: Dictionary }) {
+export function Manifesto({ t }: { locale: Locale; t: Dictionary }) {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const centre = useRef<HTMLDivElement>(null);
@@ -70,27 +73,24 @@ export function Manifesto({ locale, t }: { locale: Locale; t: Dictionary }) {
         <div ref={centre} className="mf__centre" aria-hidden="true">
           {slots.manifestoClip.clips?.length
             ? slots.manifestoClip.clips.map((src, i) => (
-                <LazyVideo key={src} src={src} poster={asset(CENTRE[i % CENTRE.length]).src} style={{ animationDelay: `${i * 2.4}s` }} />
+                <LazyVideo key={src} src={src} poster={POSTERS[i % POSTERS.length]} style={{ animationDelay: `${i * 2.4}s` }} />
               ))
             : CENTRE.map((id, i) => (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img key={id} src={asset(id).src} alt="" loading="lazy" style={{ animationDelay: `${i * 2.4}s` }} />
               ))}
         </div>
-        {TILES.map((c) => {
-          const a = asset(c.id);
-          return (
-            <div
-              key={c.id}
-              className="mf__tile"
-              data-mobile={c.m ? "true" : "false"}
-              style={{ left: `${c.x}%`, top: `${c.y}%`, aspectRatio: c.r, "--w": c.w, "--max": `${a.width}px` } as CSSProperties}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={a.src} alt={a.alt[locale]} loading="lazy" decoding="async" />
-            </div>
-          );
-        })}
+        {TILES.map((c) => (
+          <div
+            key={c.src}
+            className="mf__tile"
+            data-mobile={c.m ? "true" : "false"}
+            style={{ left: `${c.x}%`, top: `${c.y}%`, aspectRatio: c.r, "--w": c.w, "--max": "1920px" } as CSSProperties}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={c.src} alt={m.alt} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} />
+          </div>
+        ))}
         <h2 className="mf__line display">
           {m.lines.map((l) => (
             <span key={l}>{l}</span>
