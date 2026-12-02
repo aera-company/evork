@@ -26,7 +26,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <HeroFilm t={t} />
       <Manifesto locale={locale} t={t} />
       <Concept t={t} />
-      <Performance t={t} />
+      <Performance locale={locale} t={t} />
       <HumanMoment t={t} />
       <Worlds locale={locale} t={t} />
       <ProductScene locale={locale} t={t} />

@@ -345,9 +345,6 @@ export const en = {
         { n: "03", k: "Flame resistance", h: "Protection developed for demanding environments.", d: "Flame resistance is one of the core development territories of the EVORK fabric." },
         { n: "04", k: "Extended durability", h: "Built for more.", d: "More durability. Fewer replacements. A new perspective on the cost of using industrial workwear." },
       ],
-      multiplier: "3×",
-      multiplierLine: "more wash cycles",
-      multiplierNote: "Internal view. Figure reported by the project owner, validation pending.",
       note: "Attributes in development. Test results will be published with the technical documentation.",
     },
     human: {

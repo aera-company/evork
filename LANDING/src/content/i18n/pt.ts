@@ -347,9 +347,6 @@ export const pt: Dictionary = {
         { n: "03", k: "Resistência a chamas", h: "Proteção desenvolvida para ambientes exigentes.", d: "A resistência a chamas é um dos territórios centrais de desenvolvimento do tecido EVORK." },
         { n: "04", k: "Durabilidade estendida", h: "Built for more.", d: "Mais durabilidade. Menos reposições. Uma nova perspectiva sobre o custo de uso do vestuário industrial." },
       ],
-      multiplier: "3×",
-      multiplierLine: "mais ciclos de lavagem",
-      multiplierNote: "Versão interna. Número informado pelo responsável pelo projeto, validação pendente.",
       note: "Atributos em desenvolvimento. Os resultados de ensaio serão publicados com a documentação técnica.",
     },
     human: {

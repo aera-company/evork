@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { Dictionary } from "@/content/i18n";
+import type { Dictionary, Locale } from "@/content/i18n";
 import { LazyVideo } from "./LazyVideo";
 
 /**
@@ -14,6 +14,13 @@ import { LazyVideo } from "./LazyVideo";
  */
 const INTERNAL = process.env.NEXT_PUBLIC_EVORK_INTERNAL === "1";
 
+// Kept here, not in the dictionaries: dictionaries travel to the browser with client
+// components, and this figure must not reach the public page source before it is documented.
+const INTERNAL_COPY: Record<Locale, { x: string; line: string; note: string }> = {
+  pt: { x: "3\u00d7", line: "mais ciclos de lavagem", note: "Versão interna. Número informado pelo responsável pelo projeto, validação pendente." },
+  en: { x: "3\u00d7", line: "more wash cycles", note: "Internal view. Figure reported by the project owner, validation pending." },
+};
+
 const MEDIA = [
   { video: "/media/v2/manifesto-fabric.mp4", poster: "/media/v2/editorial/E07_MOTION.webp", pos: "50% 50%" },
   { video: "/media/v2/perf-weave.mp4", poster: "/media/evk/EVK_05_FABRIC_ARCHITECTURE.webp", pos: "50% 50%" },
@@ -21,8 +28,9 @@ const MEDIA = [
   { video: "/media/v2/perf-stitch.mp4", poster: "/media/v2/editorial/E04_SLEEVE.webp", pos: "50% 50%" },
 ];
 
-export function Performance({ t }: { t: Dictionary }) {
+export function Performance({ locale, t }: { locale: Locale; t: Dictionary }) {
   const p = t.v2.perf;
+  const x = INTERNAL ? INTERNAL_COPY[locale] : null;
   return (
     <section className="pf" data-tone="dark" aria-label={p.title}>
       <header className="pf__intro">
@@ -45,16 +53,16 @@ export function Performance({ t }: { t: Dictionary }) {
               <p className="data pf__k">
                 <span>{it.n}</span> {it.k}
               </p>
-              {last && INTERNAL ? (
+              {last && x ? (
                 <h3 className="display pf__h pf__h--x">
-                  <b>{p.multiplier}</b>
-                  <span>{p.multiplierLine}</span>
+                  <b>{x.x}</b>
+                  <span>{x.line}</span>
                 </h3>
               ) : (
                 <h3 className="display pf__h">{it.h}</h3>
               )}
               <p className="pf__d">{it.d}</p>
-              {last && INTERNAL && <p className="data pf__flag">{p.multiplierNote}</p>}
+              {last && x && <p className="data pf__flag">{x.note}</p>}
               {last && <p className="data pf__note">{p.note}</p>}
             </div>
           </article>
