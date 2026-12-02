@@ -1,0 +1,262 @@
+[
+  {
+    "file": "alternates/EVK_ALT_01_FRONT_UNBRANDED.png",
+    "width": 1122,
+    "height": 1402,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "alternates/EVK_ALT_02_ANGLE_UNBRANDED.png",
+    "width": 1122,
+    "height": 1402,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "alternates/EVK_ALT_03_BACK_UNBRANDED.png",
+    "width": 1122,
+    "height": 1402,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "alternates/EVK_ALT_04_THREE_COLORS_BRANDED.png",
+    "width": 1199,
+    "height": 1312,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "alternates/EVK_ALT_05_FRONT_BRANDED.png",
+    "width": 1024,
+    "height": 1536,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "alternates/EVK_ALT_06_FRONT_WITH_BOOTS.png",
+    "width": 1024,
+    "height": 1536,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "collection/EVK_17_TECHNICAL_SHIRTS.png",
+    "width": 304,
+    "height": 276,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "collection/EVK_18_PERFORMANCE_PANTS.png",
+    "width": 281,
+    "height": 276,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "collection/EVK_19_TECHNICAL_OUTERWEAR.png",
+    "width": 290,
+    "height": 276,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "collection/EVK_20_WORKWEAR_SYSTEM.png",
+    "width": 307,
+    "height": 276,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "environments/EVK_13_OFFSHORE_SCALE.png",
+    "width": 281,
+    "height": 226,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "environments/EVK_14_INDUSTRIAL_ARCHITECTURE.png",
+    "width": 291,
+    "height": 226,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "environments/EVK_15_EXTREME_CONDITIONS.png",
+    "width": 306,
+    "height": 226,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "environments/EVK_16_BEYOND_OFFSHORE.png",
+    "width": 338,
+    "height": 276,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "human/EVK_09_THE_HUMAN.png",
+    "width": 296,
+    "height": 223,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "human/EVK_10_HUMAN_DIVERSITY.png",
+    "width": 305,
+    "height": 223,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "human/EVK_11_MOVEMENT.png",
+    "width": 338,
+    "height": 226,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "human/EVK_12_THE_TEAM.png",
+    "width": 304,
+    "height": 226,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "materials/EVK_05_FABRIC_ARCHITECTURE.png",
+    "width": 1122,
+    "height": 1402,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "materials/EVK_06_FIBER_STRUCTURE.png",
+    "width": 1122,
+    "height": 1402,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "materials/EVK_07_MATERIAL_IN_MOTION.png",
+    "width": 327,
+    "height": 223,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "materials/EVK_08_CONSTRUCTION_DETAIL.png",
+    "width": 254,
+    "height": 223,
+    "format": "PNG",
+    "status": "preview_replace_before_final",
+    "source": "crop from AI contact sheet",
+    "concept_only": true,
+    "recommended_use": "layout prototype only; regenerate individually before production"
+  },
+  {
+    "file": "product/EVK_01_HERO_PRODUCT.png",
+    "width": 1024,
+    "height": 1536,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "product/EVK_02_PRODUCT_PERSPECTIVE.png",
+    "width": 1024,
+    "height": 1536,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "product/EVK_03_PRODUCT_REAR.png",
+    "width": 1024,
+    "height": 1536,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  },
+  {
+    "file": "product/EVK_04_COLOR_SYSTEM.png",
+    "width": 1672,
+    "height": 941,
+    "format": "PNG",
+    "status": "individual_native_concept",
+    "source": "AI individual render",
+    "concept_only": true,
+    "recommended_use": "landing / motion concept, subject to product validation"
+  }
+]

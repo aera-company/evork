@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 482 112" fill="none" stroke="#141618" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <title>EVORK wordmark B, Seam (study)</title>
+  <path id="E" d="M66 0H0v100h66"/>
+  <path id="E-stitch" d="M0 50h52" stroke-dasharray="11 10" stroke-linecap="butt"/>
+  <path id="V" d="M96 0l38 100 38-100"/>
+  <rect id="O" x="200" y="0" width="80" height="100" rx="34"/>
+  <path id="R" d="M312 100V0h36a29 29 0 0 1 0 58h-36M350 58l28 42"/>
+  <path id="K" d="M408 0v100M470 0l-62 60M434 38l36 62"/>
+</svg>

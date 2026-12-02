@@ -1,0 +1,12 @@
+{
+  "EVK_09_THE_HUMAN": { "src": "/media/v2/EVK_09_THE_HUMAN.webp", "width": 1280, "height": 960, "original": "v2/EVK_V2_09_HUMAN.jpg" },
+  "EVK_11_MOVEMENT": { "src": "/media/v2/EVK_11_MOVEMENT.webp", "width": 1216, "height": 832, "original": "v2/EVK_V2_11_MOVEMENT.jpg" },
+  "EVK_12_THE_TEAM": { "src": "/media/v2/EVK_12_THE_TEAM.webp", "width": 1280, "height": 960, "original": "v2/EVK_V2_12_TEAM.jpg" },
+  "EVK_08_CONSTRUCTION_DETAIL": { "src": "/media/v2/EVK_08_CONSTRUCTION_DETAIL.webp", "width": 1024, "height": 1024, "original": "v2/EVK_V2_08_DETAIL.jpg" },
+  "EVK_13_OFFSHORE_SCALE": { "src": "/media/v2/EVK_13_OFFSHORE_SCALE.webp", "width": 1344, "height": 768, "original": "v2/EVK_V2_WORLD_OFFSHORE.jpg" },
+  "EVK_14_INDUSTRIAL_ARCHITECTURE": { "src": "/media/v2/EVK_14_INDUSTRIAL_ARCHITECTURE.webp", "width": 1344, "height": 768, "original": "v2/EVK_V2_WORLD_PLANT.jpg" },
+  "EVK_15_EXTREME_CONDITIONS": { "src": "/media/v2/EVK_15_EXTREME_CONDITIONS.webp", "width": 1344, "height": 768, "original": "v2/EVK_V2_WORLD_EXTREME.jpg" },
+  "EVK_17_TECHNICAL_SHIRTS": { "src": "/media/v2/EVK_17_TECHNICAL_SHIRTS.webp", "width": 1152, "height": 864, "original": "v2/EVK_V2_17_SHIRT.png" },
+  "EVK_18_PERFORMANCE_PANTS": { "src": "/media/v2/EVK_18_PERFORMANCE_PANTS.webp", "width": 1152, "height": 864, "original": "v2/EVK_V2_18_TROUSERS.png" },
+  "EVK_19_TECHNICAL_OUTERWEAR": { "src": "/media/v2/EVK_19_TECHNICAL_OUTERWEAR.webp", "width": 1280, "height": 960, "original": "v2/EVK_V2_19_OUTERWEAR.jpg" }
+}

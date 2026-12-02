@@ -1,0 +1,292 @@
+{
+  "EVK_ALT_01_FRONT_UNBRANDED": {
+    "id": "EVK_ALT_01_FRONT_UNBRANDED",
+    "src": "/media/evk/EVK_ALT_01_FRONT_UNBRANDED.webp",
+    "original": "ASSETS/alternates/EVK_ALT_01_FRONT_UNBRANDED.png",
+    "width": 1122,
+    "height": 1402,
+    "status": "native",
+    "group": "alternates",
+    "bytes": 130150
+  },
+  "EVK_ALT_02_ANGLE_UNBRANDED": {
+    "id": "EVK_ALT_02_ANGLE_UNBRANDED",
+    "src": "/media/evk/EVK_ALT_02_ANGLE_UNBRANDED.webp",
+    "original": "ASSETS/alternates/EVK_ALT_02_ANGLE_UNBRANDED.png",
+    "width": 1122,
+    "height": 1402,
+    "status": "native",
+    "group": "alternates",
+    "bytes": 114510
+  },
+  "EVK_ALT_03_BACK_UNBRANDED": {
+    "id": "EVK_ALT_03_BACK_UNBRANDED",
+    "src": "/media/evk/EVK_ALT_03_BACK_UNBRANDED.webp",
+    "original": "ASSETS/alternates/EVK_ALT_03_BACK_UNBRANDED.png",
+    "width": 1122,
+    "height": 1402,
+    "status": "native",
+    "group": "alternates",
+    "bytes": 95392
+  },
+  "EVK_ALT_04_THREE_COLORS_BRANDED": {
+    "id": "EVK_ALT_04_THREE_COLORS_BRANDED",
+    "src": "/media/evk/EVK_ALT_04_THREE_COLORS_BRANDED.webp",
+    "original": "ASSETS/alternates/EVK_ALT_04_THREE_COLORS_BRANDED.png",
+    "width": 1199,
+    "height": 1312,
+    "status": "native",
+    "group": "alternates",
+    "bytes": 182256
+  },
+  "EVK_ALT_05_FRONT_BRANDED": {
+    "id": "EVK_ALT_05_FRONT_BRANDED",
+    "src": "/media/evk/EVK_ALT_05_FRONT_BRANDED.webp",
+    "original": "ASSETS/alternates/EVK_ALT_05_FRONT_BRANDED.png",
+    "width": 1024,
+    "height": 1536,
+    "status": "native",
+    "group": "alternates",
+    "bytes": 170622
+  },
+  "EVK_ALT_06_FRONT_WITH_BOOTS": {
+    "id": "EVK_ALT_06_FRONT_WITH_BOOTS",
+    "src": "/media/evk/EVK_ALT_06_FRONT_WITH_BOOTS.webp",
+    "original": "ASSETS/alternates/EVK_ALT_06_FRONT_WITH_BOOTS.png",
+    "width": 1024,
+    "height": 1536,
+    "status": "native",
+    "group": "alternates",
+    "bytes": 184700
+  },
+  "EVK_17_TECHNICAL_SHIRTS": {
+    "id": "EVK_17_TECHNICAL_SHIRTS",
+    "src": "/media/evk/EVK_17_TECHNICAL_SHIRTS.webp",
+    "original": "ASSETS/collection/EVK_17_TECHNICAL_SHIRTS.png",
+    "width": 304,
+    "height": 276,
+    "status": "preview",
+    "group": "collection",
+    "bytes": 23492
+  },
+  "EVK_18_PERFORMANCE_PANTS": {
+    "id": "EVK_18_PERFORMANCE_PANTS",
+    "src": "/media/evk/EVK_18_PERFORMANCE_PANTS.webp",
+    "original": "ASSETS/collection/EVK_18_PERFORMANCE_PANTS.png",
+    "width": 281,
+    "height": 276,
+    "status": "preview",
+    "group": "collection",
+    "bytes": 11794
+  },
+  "EVK_19_TECHNICAL_OUTERWEAR": {
+    "id": "EVK_19_TECHNICAL_OUTERWEAR",
+    "src": "/media/evk/EVK_19_TECHNICAL_OUTERWEAR.webp",
+    "original": "ASSETS/collection/EVK_19_TECHNICAL_OUTERWEAR.png",
+    "width": 290,
+    "height": 276,
+    "status": "preview",
+    "group": "collection",
+    "bytes": 15310
+  },
+  "EVK_20_WORKWEAR_SYSTEM": {
+    "id": "EVK_20_WORKWEAR_SYSTEM",
+    "src": "/media/evk/EVK_20_WORKWEAR_SYSTEM.webp",
+    "original": "ASSETS/collection/EVK_20_WORKWEAR_SYSTEM.png",
+    "width": 307,
+    "height": 276,
+    "status": "preview",
+    "group": "collection",
+    "bytes": 19922
+  },
+  "EVK_13_OFFSHORE_SCALE": {
+    "id": "EVK_13_OFFSHORE_SCALE",
+    "src": "/media/evk/EVK_13_OFFSHORE_SCALE.webp",
+    "original": "ASSETS/environments/EVK_13_OFFSHORE_SCALE.png",
+    "width": 281,
+    "height": 226,
+    "status": "preview",
+    "group": "environments",
+    "bytes": 21194
+  },
+  "EVK_14_INDUSTRIAL_ARCHITECTURE": {
+    "id": "EVK_14_INDUSTRIAL_ARCHITECTURE",
+    "src": "/media/evk/EVK_14_INDUSTRIAL_ARCHITECTURE.webp",
+    "original": "ASSETS/environments/EVK_14_INDUSTRIAL_ARCHITECTURE.png",
+    "width": 291,
+    "height": 226,
+    "status": "preview",
+    "group": "environments",
+    "bytes": 28442
+  },
+  "EVK_15_EXTREME_CONDITIONS": {
+    "id": "EVK_15_EXTREME_CONDITIONS",
+    "src": "/media/evk/EVK_15_EXTREME_CONDITIONS.webp",
+    "original": "ASSETS/environments/EVK_15_EXTREME_CONDITIONS.png",
+    "width": 306,
+    "height": 226,
+    "status": "preview",
+    "group": "environments",
+    "bytes": 25914
+  },
+  "EVK_16_BEYOND_OFFSHORE": {
+    "id": "EVK_16_BEYOND_OFFSHORE",
+    "src": "/media/evk/EVK_16_BEYOND_OFFSHORE.webp",
+    "original": "ASSETS/environments/EVK_16_BEYOND_OFFSHORE.png",
+    "width": 338,
+    "height": 276,
+    "status": "preview",
+    "group": "environments",
+    "bytes": 33646
+  },
+  "EVK_09_THE_HUMAN": {
+    "id": "EVK_09_THE_HUMAN",
+    "src": "/media/evk/EVK_09_THE_HUMAN.webp",
+    "original": "ASSETS/human/EVK_09_THE_HUMAN.png",
+    "width": 296,
+    "height": 223,
+    "status": "preview",
+    "group": "human",
+    "bytes": 17406
+  },
+  "EVK_10_HUMAN_DIVERSITY": {
+    "id": "EVK_10_HUMAN_DIVERSITY",
+    "src": "/media/evk/EVK_10_HUMAN_DIVERSITY.webp",
+    "original": "ASSETS/human/EVK_10_HUMAN_DIVERSITY.png",
+    "width": 305,
+    "height": 223,
+    "status": "preview",
+    "group": "human",
+    "bytes": 16872
+  },
+  "EVK_11_MOVEMENT": {
+    "id": "EVK_11_MOVEMENT",
+    "src": "/media/evk/EVK_11_MOVEMENT.webp",
+    "original": "ASSETS/human/EVK_11_MOVEMENT.png",
+    "width": 338,
+    "height": 226,
+    "status": "preview",
+    "group": "human",
+    "bytes": 26848
+  },
+  "EVK_12_THE_TEAM": {
+    "id": "EVK_12_THE_TEAM",
+    "src": "/media/evk/EVK_12_THE_TEAM.webp",
+    "original": "ASSETS/human/EVK_12_THE_TEAM.png",
+    "width": 304,
+    "height": 226,
+    "status": "preview",
+    "group": "human",
+    "bytes": 28112
+  },
+  "EVK_05_FABRIC_ARCHITECTURE": {
+    "id": "EVK_05_FABRIC_ARCHITECTURE",
+    "src": "/media/evk/EVK_05_FABRIC_ARCHITECTURE.webp",
+    "original": "ASSETS/materials/EVK_05_FABRIC_ARCHITECTURE.png",
+    "width": 1122,
+    "height": 1402,
+    "status": "native",
+    "group": "materials",
+    "bytes": 287388
+  },
+  "EVK_06_FIBER_STRUCTURE": {
+    "id": "EVK_06_FIBER_STRUCTURE",
+    "src": "/media/evk/EVK_06_FIBER_STRUCTURE.webp",
+    "original": "ASSETS/materials/EVK_06_FIBER_STRUCTURE.png",
+    "width": 1122,
+    "height": 1402,
+    "status": "native",
+    "group": "materials",
+    "bytes": 239100
+  },
+  "EVK_07_MATERIAL_IN_MOTION": {
+    "id": "EVK_07_MATERIAL_IN_MOTION",
+    "src": "/media/evk/EVK_07_MATERIAL_IN_MOTION.webp",
+    "original": "ASSETS/materials/EVK_07_MATERIAL_IN_MOTION.png",
+    "width": 327,
+    "height": 223,
+    "status": "preview",
+    "group": "materials",
+    "bytes": 18800
+  },
+  "EVK_08_CONSTRUCTION_DETAIL": {
+    "id": "EVK_08_CONSTRUCTION_DETAIL",
+    "src": "/media/evk/EVK_08_CONSTRUCTION_DETAIL.webp",
+    "original": "ASSETS/materials/EVK_08_CONSTRUCTION_DETAIL.png",
+    "width": 254,
+    "height": 223,
+    "status": "preview",
+    "group": "materials",
+    "bytes": 23020
+  },
+  "EVK_01_HERO_PRODUCT": {
+    "id": "EVK_01_HERO_PRODUCT",
+    "src": "/media/evk/EVK_01_HERO_PRODUCT.webp",
+    "original": "ASSETS/product/EVK_01_HERO_PRODUCT.png",
+    "width": 1024,
+    "height": 1536,
+    "status": "native",
+    "group": "product",
+    "bytes": 164148,
+    "cutout": {
+      "src": "/media/evk/EVK_01_HERO_PRODUCT_cutout.webp",
+      "bbox": [
+        233,
+        51,
+        772,
+        1406
+      ],
+      "bytes": 130092
+    }
+  },
+  "EVK_02_PRODUCT_PERSPECTIVE": {
+    "id": "EVK_02_PRODUCT_PERSPECTIVE",
+    "src": "/media/evk/EVK_02_PRODUCT_PERSPECTIVE.webp",
+    "original": "ASSETS/product/EVK_02_PRODUCT_PERSPECTIVE.png",
+    "width": 1024,
+    "height": 1536,
+    "status": "native",
+    "group": "product",
+    "bytes": 165942,
+    "cutout": {
+      "src": "/media/evk/EVK_02_PRODUCT_PERSPECTIVE_cutout.webp",
+      "bbox": [
+        261,
+        25,
+        729,
+        1389
+      ],
+      "bytes": 136316
+    }
+  },
+  "EVK_03_PRODUCT_REAR": {
+    "id": "EVK_03_PRODUCT_REAR",
+    "src": "/media/evk/EVK_03_PRODUCT_REAR.webp",
+    "original": "ASSETS/product/EVK_03_PRODUCT_REAR.png",
+    "width": 1024,
+    "height": 1536,
+    "status": "native",
+    "group": "product",
+    "bytes": 129330,
+    "cutout": {
+      "src": "/media/evk/EVK_03_PRODUCT_REAR_cutout.webp",
+      "bbox": [
+        243,
+        52,
+        762,
+        1427
+      ],
+      "bytes": 118664
+    }
+  },
+  "EVK_04_COLOR_SYSTEM": {
+    "id": "EVK_04_COLOR_SYSTEM",
+    "src": "/media/evk/EVK_04_COLOR_SYSTEM.webp",
+    "original": "ASSETS/product/EVK_04_COLOR_SYSTEM.png",
+    "width": 1672,
+    "height": 941,
+    "status": "native",
+    "group": "product",
+    "bytes": 145916
+  }
+}

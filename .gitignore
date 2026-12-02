@@ -1,0 +1,15 @@
+# dependências e builds
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+*.bak
+.DS_Store
+.env*
+!.env.example
+
+# material de terceiros ou interno: fica só na máquina
+HUMAN/
+REFERENCES/
+new-3d-landbase/
+EVORK_MASTER_BRIEF_V01.md

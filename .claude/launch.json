@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "evork-landing",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "LANDING", "run", "dev", "--", "-p", "3090"],
+      "port": 3090
+    }
+  ]
+}

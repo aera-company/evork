@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 500 100" fill="#141618">
+  <title>EVORK wordmark C, Vector (study)</title>
+  <g transform="skewX(-12)">
+    <path id="E" d="M20 0h70v20H42v20h40v20H42v20h48v20H20z"/>
+    <path id="V" fill="#FF6B18" d="M104 0h23l21 70 21-70h23l-32 100h-24z"/>
+    <path id="O" fill-rule="evenodd" d="M206 0h78v100h-78zm22 20v60h34V20z"/>
+    <path id="R" fill-rule="evenodd" d="M300 0h76v62h-14l20 38h-25l-19-38h-16v38h-22zm22 20v22h32V20z"/>
+    <path id="K" d="M394 0h22v100h-22zM446 0h28l-36 46 40 54h-28l-36-50z"/>
+  </g>
+</svg>
