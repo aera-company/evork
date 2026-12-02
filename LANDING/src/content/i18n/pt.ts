@@ -279,6 +279,7 @@ export const pt: Dictionary = {
       sub2: "Tecnologia têxtil. Engenharia de produto. Performance humana.",
       film: "Assistir ao filme",
       filmClose: "Fechar",
+      filmMeta: "Filme da campanha · 32 s · com som",
       kicker: "Tecnologia têxtil",
       year: "Em desenvolvimento",
       foot: "Conceito em desenvolvimento · Imagens são conceitos de IA · Sem promessas de desempenho",

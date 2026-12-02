@@ -50,6 +50,6 @@ Três caminhos para o nome da plataforma de tecido. Nenhum foi verificado em bas
 
 ## Pontos de atenção
 
-- **Trilha do teaser**: o filme usa `Mechanical Revelation`. O mp3 não vai para o repositório, mas a música está embutida no vídeo publicado. Confirmar a licença de uso antes de divulgar.
+- **Trilha do teaser**: o filme usa `Mechanical Revelation`. O mp3 não vai para o repositório, mas a música está embutida no vídeo publicado. Licença de uso público confirmada pelo responsável em 03/12/2026.
 - **Peso**: a cena do produto baixa 85 quadros (2,3 MB) quando se aproxima da tela, e o teaser (12 MB, ou 6,6 MB no celular) só é pedido no clique.
 - **Não medido**: Core Web Vitals, Safari e iOS reais, leitor de tela.

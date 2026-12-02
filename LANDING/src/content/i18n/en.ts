@@ -277,6 +277,7 @@ export const en = {
       sub2: "Textile technology. Product engineering. Human performance.",
       film: "Watch the film",
       filmClose: "Close",
+      filmMeta: "Campaign film · 32 s · with sound",
       kicker: "Textile technology",
       year: "In development",
       foot: "Concept in development · Images are AI concepts · No performance claims",
