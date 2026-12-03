@@ -140,7 +140,7 @@ export function Finale({ t }: { locale: Locale; t: Dictionary }) {
         <h2 className="display">{f.line}</h2>
         <p className="fn__sub">{f.sub}</p>
         <div className="fn__actions">
-          <FilmButton label={t.v2.hero.film} close={t.v2.hero.filmClose} src="/media/v2/teaser.mp4" poster="/media/v2/teaser-poster.webp" />
+          <FilmButton label={t.v2.hero.film} close={t.v2.hero.filmClose} src="/media/v2/teaser.mp4" srcMobile="/media/v2/teaser-mobile.mp4" poster="/media/v2/teaser-poster.webp" posterMobile="/media/v2/teaser-mobile-poster.webp" />
         </div>
       </div>
       <SlotTag slot="finaleLoop" label={t.v2.slot.loop} pending={t.v2.slot.pending} className="fn__slot" />
