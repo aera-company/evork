@@ -2,13 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Props = { label: string; close: string; src: string; srcMobile?: string; poster?: string; posterMobile?: string; meta?: string; variant?: "cta" | "line" };
+type Props = { label: string; close: string; src: string; srcMobile?: string; poster?: string; posterMobile?: string; meta?: string; preview?: string; variant?: "card" | "cta" | "line" };
 
 /**
  * "Watch the film": opens the campaign teaser with sound in a dialog. The file
  * is only requested on click; phones get the vertical cut.
  */
-export function FilmButton({ label, close, src, srcMobile, poster, posterMobile, meta, variant = "line" }: Props) {
+export function FilmButton({ label, close, src, srcMobile, poster, posterMobile, meta, preview, variant = "line" }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const [file, setFile] = useState<string | null>(null);
@@ -30,7 +30,19 @@ export function FilmButton({ label, close, src, srcMobile, poster, posterMobile,
 
   return (
     <>
-      {variant === "cta" ? (
+      {variant === "card" ? (
+        // the film as an object you want to open: a few silent seconds of it playing, the play mark, the length
+        <button type="button" className="film-card" onClick={open}>
+          <span className="film-card__thumb" style={poster ? { backgroundImage: `url(${poster})` } : undefined} aria-hidden="true">
+            {preview && <video src={preview} muted loop playsInline autoPlay preload="metadata" />}
+            <i />
+          </span>
+          <span className="film-card__text">
+            <b>{label}</b>
+            {meta && <span className="data">{meta}</span>}
+          </span>
+        </button>
+      ) : variant === "cta" ? (
         // discreet, but findable at a glance: one orange play mark, the label, the length
         <button type="button" className="film-cta" onClick={open}>
           <i aria-hidden="true" />

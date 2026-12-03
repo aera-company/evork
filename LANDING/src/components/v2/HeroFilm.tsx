@@ -110,7 +110,7 @@ export function HeroFilm({ t }: { t: Dictionary }) {
           {h.sub}
           <span>{h.sub2}</span>
         </p>
-        <FilmButton variant="cta" label={h.film} meta={h.filmMeta} close={h.filmClose} src="/media/v2/teaser.mp4" srcMobile="/media/v2/teaser-mobile.mp4" poster="/media/v2/teaser-poster.webp" posterMobile="/media/v2/teaser-mobile-poster.webp" />
+        <FilmButton variant="card" preview="/media/v2/teaser-preview.mp4" label={h.film} meta={h.filmMeta} close={h.filmClose} src="/media/v2/teaser.mp4" srcMobile="/media/v2/teaser-mobile.mp4" poster="/media/v2/teaser-poster.webp" posterMobile="/media/v2/teaser-mobile-poster.webp" />
       </div>
 
       <div className="v2hero__foot data">
