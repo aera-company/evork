@@ -111,34 +111,34 @@ export const Durability = ({ dur, pub }: { dur: number; pub: boolean }) => {
   const turn = interpolate(f, [0, b(23)], [-17, 7], io);
   const leave = interpolate(f, [b(23), b(24)], [0, 1], out4);
   const text = pub ? "Extended" : "3×";
-  const size = pub ? 318 : 830;
+  const size = pub ? 272 : 830;
   const tex = (dx: number): CSSProperties => ({
     ...face(size, 900), letterSpacing: "-0.05em", lineHeight: 0.86, backgroundImage: `url(${staticFile("T_WEAVE.jpg")})`, backgroundSize: "1500px", backgroundPosition: `${f * 1.2 + dx}px ${-f * 0.8}px`,
-    WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", padding: "0 0.06em 0.08em",
+    WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent", padding: pub ? "0 0.16em 0.08em" : "0 0.06em 0.08em",
   });
   return (
     <AbsoluteFill style={{ backgroundColor: CARBON, overflow: "hidden", perspective: 1500 }}>
       <AbsoluteFill style={{ background: "radial-gradient(60% 60% at 50% 55%,rgba(255,107,24,.16),transparent 75%)" }} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transformStyle: "preserve-3d", transform: `translate3d(${leave * 20}%,${leave * -9}%,0) scale(${z * (1 - leave * 0.4)}) rotateY(${turn * (1 - leave)}deg)`, transformOrigin: pub ? "30% 50%" : "50% 63%", opacity: pub ? 1 - leave : 1 }}>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transformStyle: "preserve-3d", transform: `translate3d(${leave * 20}%,${leave * -9}%,0) scale(${z * (1 - leave * 0.4)}) rotateY(${turn * (1 - leave)}deg)`, transformOrigin: pub ? "50% 50%" : "47% 63%", opacity: pub ? 1 - leave : 1 }}>
         {/* three layers: each beat lays one more behind the number */}
         {[3, 2, 1].map((i) => {
           const on = interpolate(f, [b(19 + i), b(19 + i) + 7], [0, 1], out4);
-          return <div key={i} style={{ position: "absolute", ...face(size, 900), letterSpacing: "-0.05em", lineHeight: 0.86, padding: "0 0.06em 0.08em", color: "transparent", WebkitTextStroke: `4px rgba(255,107,24,${0.95 - i * 0.2})`, transform: `translate3d(${i * 62 * on}px,${-i * 34 * on}px,${-i * 120}px)`, opacity: on }}>{text}</div>;
+          return <div key={i} style={{ position: "absolute", ...face(size, 900), letterSpacing: "-0.05em", lineHeight: 0.86, padding: pub ? "0 0.16em 0.08em" : "0 0.06em 0.08em", color: "transparent", WebkitTextStroke: `4px rgba(255,107,24,${0.95 - i * 0.2})`, transform: `translate3d(${i * (pub ? 26 : 62) * on}px,${-i * 34 * on}px,${-i * 120}px)`, opacity: on }}>{text}</div>;
         })}
         {/* thickness */}
-        {Array.from({ length: 9 }).map((_, i) => <div key={i} style={{ position: "absolute", ...face(size, 900), letterSpacing: "-0.05em", lineHeight: 0.86, padding: "0 0.06em 0.08em", color: `rgb(${90 - i * 5},${30 - i * 2},8)`, transform: `translateZ(${-4 - i * 5}px)` }}>{text}</div>)}
+        {Array.from({ length: 9 }).map((_, i) => <div key={i} style={{ position: "absolute", ...face(size, 900), letterSpacing: "-0.05em", lineHeight: 0.86, padding: pub ? "0 0.16em 0.08em" : "0 0.06em 0.08em", color: `rgb(${90 - i * 5},${30 - i * 2},8)`, transform: `translateZ(${-4 - i * 5}px)` }}>{text}</div>)}
         <div style={{ position: "absolute", ...tex(0), filter: `brightness(${interpolate(f, [0, 8], [1.7, 1.12], cl)})` }}>{text}</div>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: "linear-gradient(0deg,rgba(5,6,7,.85) 0,transparent 32%),linear-gradient(180deg,rgba(5,6,7,.8) 0,transparent 26%)" }} />
       {f >= 16 && f < b(23) && (
-        <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 66 }}>
+        <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: pub ? 200 : 66 }}>
           <Line size={104} weight={700} at={18} dur={b(23) - 18} style={{ textAlign: "center" }}>{T(pub ? "Durability." : "More wash cycles.")}</Line>
         </AbsoluteFill>
       )}
       {f >= b(23) && (
         <AbsoluteFill style={{ justifyContent: "flex-end", padding: "0 0 72px 92px" }}>
           <Line size={215} at={b(23)} dur={dur - b(23)}>{T("Built")}</Line>
-          <Line size={215} at={b(24)} dur={dur - b(24)} style={{ marginTop: -36 }}>{pub ? <span style={{ ...tex(0), ...face(215, 900), padding: 0, WebkitBackgroundClip: "text", color: "transparent" }}>{T("for more.")}</span> : T("for more.")}</Line>
+          <Line size={215} at={b(24)} dur={dur - b(24)} style={{ marginTop: -36 }}>{pub ? <span style={{ ...tex(0), ...face(215, 900), padding: 0, WebkitBackgroundClip: "text", color: "transparent", filter: "brightness(1.35)" }}>{T("for more.")}</span> : T("for more.")}</Line>
         </AbsoluteFill>
       )}
       <Pillar n={3} name="Extended durability" dur={dur} note={pub ? "Development objective" : "Internal presentation · Documentation pending"} />
@@ -151,7 +151,7 @@ export const Aerial = ({ dur, src }: { dur: number; src: string }) => {
   const f = useCurrentFrame();
   return (
     <AbsoluteFill style={{ backgroundColor: CARBON, overflow: "hidden" }}>
-      <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, dur], [1.02, 1.22])}) rotate(${interpolate(f, [0, dur], [-1, 0.6])}deg)`, transformOrigin: "52% 48%", filter: `brightness(${interpolate(f, [0, 5], [1.7, 1], cl)})` }}>
+      <AbsoluteFill style={{ transform: `scale(${interpolate(f, [0, dur], [1.05, 1.34])}) rotate(${interpolate(f, [0, dur], [-1, 0.6])}deg)`, transformOrigin: "68% 50%", filter: `brightness(${interpolate(f, [0, 5], [1.7, 1], cl)})` }}>
         <Img src={staticFile(src)} style={fill} />
       </AbsoluteFill>
       {/* mist passing closer to the camera than the platform: parallax */}

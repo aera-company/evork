@@ -32,7 +32,7 @@ export const ShotView = ({ shot, fade = 0, vertical = false }: { shot: Shot; fad
   const sy = Math.cos(f * 78.233) * amp * 0.6;
   const whipAmt = Math.abs(whip);
   // dissolve in over the previous shot (calm loop only)
-  const opacity = fade ? interpolate(f, [0, fade], [0, 1], { extrapolateRight: "clamp" }) : 1;
+  const opacity = fade ? interpolate(f, [0, fade], [0, 1], { extrapolateRight: "clamp", easing: Easing.inOut(Easing.cubic) }) : 1;
   const media = { width: "100%", height: "100%", objectFit: "cover" as const, transform: shot.flip ? "scaleX(-1)" : undefined,
     // vertical frame: crop the 16:9 source around the shot's own focus point
     objectPosition: vertical ? `${shot.flip ? 100 - (shot.vx ?? fx) : shot.vx ?? fx}% 50%` : undefined };
@@ -157,7 +157,9 @@ export const HeroFilm = () => {
 
 /** The landing hero: four long shots with dissolves. See src/hero.ts. */
 export const HeroLoop = ({ vertical = false }: { vertical?: boolean }) => {
-  let at = 0;
+  // the first shot is shifted back by one fade: its head is used for the closing dissolve
+  let at = -HERO_FADE;
+  const total = HERO_SHOTS.reduce((n, sh) => n + sh.dur, 0) - HERO_FADE * HERO_SHOTS.length;
   return (
     <AbsoluteFill style={{ backgroundColor: "#050607" }}>
       {HERO_SHOTS.map((shot, i) => {
@@ -169,6 +171,10 @@ export const HeroLoop = ({ vertical = false }: { vertical?: boolean }) => {
           </Sequence>
         );
       })}
+      {/* the loop closes on the opening of shot one, so the cut back to frame 0 is invisible */}
+      <Sequence from={total - HERO_FADE} durationInFrames={HERO_FADE}>
+        <ShotView shot={HERO_SHOTS[0]} fade={HERO_FADE} vertical={vertical} />
+      </Sequence>
       <Finish />
     </AbsoluteFill>
   );

@@ -6,13 +6,13 @@
  * soundtrack). The hero keeps one idea, told slowly: yarn becomes weave, the
  * weave becomes the garment, the garment goes to work.
  *
- * Four long shots, soft dissolves, slow pushes. Subjects stay on the right
+ * Four long shots, long eased dissolves (the last one back into the first), slow pushes. Subjects stay on the right
  * so the lockup has the left side to itself.
  */
 import type { Shot } from "./timeline";
 
 /** frames of dissolve between consecutive shots */
-export const HERO_FADE = 14;
+export const HERO_FADE = 22;
 
 export const HERO_SHOTS: Shot[] = [
   // yarns cross and close into cloth
@@ -25,4 +25,9 @@ export const HERO_SHOTS: Shot[] = [
   { src: "c_plant.mp4", dur: 96, start: 0.4, rate: 0.9, zoom: [1.0, 1.06], focus: [28, 50], flip: true, vx: 57 },
 ];
 
-export const HERO_TOTAL = HERO_SHOTS.reduce((n, s) => n + s.dur, 0) - HERO_FADE * (HERO_SHOTS.length - 1);
+/**
+ * The loop has no seam: the first shot starts HERO_FADE frames in, and its opening frames
+ * are laid over the end of the last shot as one more dissolve. The last frame of the file
+ * is therefore the frame just before the first one.
+ */
+export const HERO_TOTAL = HERO_SHOTS.reduce((n, s) => n + s.dur, 0) - HERO_FADE * HERO_SHOTS.length;
