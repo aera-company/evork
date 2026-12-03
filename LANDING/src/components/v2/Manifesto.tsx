@@ -18,15 +18,18 @@ type Tile = { src: string; x: number; y: number; w: number; d: number; r: string
 // Campaign photographs (ASSETS/v2/editorial), cropped by the tile: pos keeps the subject in frame.
 const E = "/media/v2/editorial/";
 const TILES: Tile[] = [
-  { src: `${E}E03_ZIP_HANDS.webp`, x: 13, y: 22, w: 17, d: 0.7, r: "4 / 3", m: true },
-  { src: `${E}E10_RAIL.webp`, x: 36, y: 11, w: 13, d: 1.3, r: "5 / 4", pos: "20% 50%" },
-  { src: `${E}E04_SLEEVE.webp`, x: 85, y: 19, w: 17, d: 1.0, r: "4 / 3", m: true },
-  { src: `${E}E02_BACK_FLASH.webp`, x: 8, y: 66, w: 12, d: 1.5, r: "3 / 4", pos: "76% 50%" },
-  { src: "/media/evk/EVK_06_FIBER_STRUCTURE.webp", x: 93, y: 73, w: 9, d: 0.6, r: "1 / 1", m: true },
-  { src: `${E}E07_MOTION.webp`, x: 28, y: 86, w: 15, d: 0.9, r: "3 / 2", m: true, pos: "80% 50%" },
-  { src: `${E}E09_STILL_LIFE.webp`, x: 64, y: 90, w: 11, d: 1.4, r: "1 / 1", pos: "40% 50%" },
-  { src: `${E}E08_NAVY.webp`, x: 79, y: 88, w: 13, d: 0.8, r: "4 / 3", pos: "66% 50%" },
-  { src: "/media/evk/EVK_05_FABRIC_ARCHITECTURE.webp", x: 63, y: 9, w: 8, d: 1.7, r: "3 / 4" },
+  // far plane: small, dark, slow
+  { src: `${E}E10_RAIL.webp`, x: 37, y: 11, w: 10, d: 0.5, r: "5 / 4", pos: "20% 50%" },
+  { src: "/media/evk/EVK_06_FIBER_STRUCTURE.webp", x: 94, y: 70, w: 8, d: 0.5, r: "1 / 1", m: true },
+  { src: "/media/evk/EVK_05_FABRIC_ARCHITECTURE.webp", x: 62, y: 8, w: 7, d: 0.6, r: "3 / 4" },
+  // middle plane
+  { src: `${E}E03_ZIP_HANDS.webp`, x: 13, y: 21, w: 16, d: 1.0, r: "4 / 3", m: true },
+  { src: `${E}E08_NAVY.webp`, x: 80, y: 88, w: 13, d: 0.9, r: "4 / 3", pos: "66% 50%" },
+  { src: `${E}E09_STILL_LIFE.webp`, x: 63, y: 91, w: 10, d: 1.0, r: "1 / 1", pos: "40% 50%" },
+  // near plane: large, bright, fast
+  { src: `${E}E04_SLEEVE.webp`, x: 86, y: 20, w: 19, d: 1.5, r: "4 / 3", m: true },
+  { src: `${E}E02_BACK_FLASH.webp`, x: 6, y: 76, w: 12, d: 1.6, r: "3 / 4", pos: "76% 50%" },
+  { src: `${E}E07_MOTION.webp`, x: 31, y: 88, w: 17, d: 1.4, r: "3 / 2", m: true, pos: "80% 50%" },
 ];
 const CENTRE = ["EVK_01_HERO_PRODUCT", "EVK_05_FABRIC_ARCHITECTURE", "EVK_02_PRODUCT_PERSPECTIVE"];
 const POSTERS = [`${E}E01_LOW_ANGLE.webp`, `${E}E03_ZIP_HANDS.webp`, "/media/evk/EVK_05_FABRIC_ARCHITECTURE.webp"];
@@ -85,7 +88,7 @@ export function Manifesto({ t }: { locale: Locale; t: Dictionary }) {
             key={c.src}
             className="mf__tile"
             data-mobile={c.m ? "true" : "false"}
-            style={{ left: `${c.x}%`, top: `${c.y}%`, aspectRatio: c.r, "--w": c.w, "--max": "1920px" } as CSSProperties}
+            style={{ left: `${c.x}%`, top: `${c.y}%`, aspectRatio: c.r, "--w": c.w, "--d": c.d, "--max": "1920px" } as CSSProperties}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={c.src} alt={m.alt} loading="lazy" decoding="async" style={{ objectPosition: c.pos }} />

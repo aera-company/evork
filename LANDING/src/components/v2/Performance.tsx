@@ -41,29 +41,31 @@ export function Performance({ locale, t }: { locale: Locale; t: Dictionary }) {
         const m = MEDIA[i];
         const last = i === p.items.length - 1;
         return (
+          // each panel owns 1.7 screens of scroll and stays pinned for the extra 0.7: time to read at any speed
           <article key={it.n} className="pf__panel" style={{ "--i": i } as CSSProperties}>
-            <div className="pf__media" aria-hidden="true">
-              <LazyVideo src={m.video} srcMobile={m.videoMobile} poster={m.poster} style={{ objectPosition: m.pos }} />
-              <div className="pf__shade" />
-            </div>
-            <p className="pf__n display" aria-hidden="true">
-              {it.n}
-            </p>
-            <div className="pf__copy">
-              <p className="data pf__k">
-                <span>{it.n}</span> {it.k}
-              </p>
-              {last && x ? (
-                <h3 className="display pf__h pf__h--x">
-                  <b>{x.x}</b>
-                  <span>{x.line}</span>
-                </h3>
-              ) : (
-                <h3 className="display pf__h">{it.h}</h3>
-              )}
-              <p className="pf__d">{it.d}</p>
-              {last && x && <p className="data pf__flag">{x.note}</p>}
-              {last && <p className="data pf__note">{p.note}</p>}
+            <div className="pf__pin">
+              <div className="pf__media" aria-hidden="true">
+                <LazyVideo src={m.video} srcMobile={m.videoMobile} poster={m.poster} style={{ objectPosition: m.pos }} />
+                <div className="pf__shade" />
+              </div>
+              <div className="pf__copy">
+                <p className="data pf__idx">
+                  <span>{it.n}</span> / 04
+                </p>
+                {/* hierarchy: the technology attribute leads, the campaign line supports it */}
+                <h3 className="display pf__attr">{it.k}</h3>
+                {last && x ? (
+                  <p className="pf__mono" aria-label={`${x.x} ${x.line}`}>
+                    <b className="pf__tex">{x.x}</b>
+                    <span className="display">{x.line}</span>
+                  </p>
+                ) : (
+                  <p className={`display pf__line${last ? " pf__tex pf__line--mono" : ""}`}>{it.h}</p>
+                )}
+                <p className="pf__d">{it.d}</p>
+                {last && x && <p className="data pf__flag">{x.note}</p>}
+                <p className="data pf__note">{last ? p.note : p.tag}</p>
+              </div>
             </div>
           </article>
         );

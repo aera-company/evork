@@ -7,11 +7,12 @@ import type { SVGProps } from "react";
  * on the same diagonal as the V and the legs of R and K.
  * Geometry mirrors BRAND/wordmarks/evork-wordmark-a-band.svg.
  */
-export function Wordmark({ title = "EVORK", accent = false, ...props }: SVGProps<SVGSVGElement> & { title?: string; accent?: boolean }) {
+export function Wordmark({ title = "EVORK", accent = false, ...props }: SVGProps<SVGSVGElement> & { title?: string; accent?: boolean | "on" }) {
   return (
-    <svg viewBox="0 0 520 100" fill="currentColor" role="img" aria-label={title} {...props} className={`${props.className ?? ""}${accent ? " wm--accent" : ""}`}>
+    <svg viewBox="0 0 520 100" fill="currentColor" role="img" aria-label={title} {...props} className={`${props.className ?? ""}${accent === "on" ? " wm--on" : accent ? " wm--accent" : ""}`}>
       <g>
-        {/* the E is the monogram: with `accent` its three bands can take the signal orange (see .wm--accent) */}
+        {/* the E is the monogram and the brand's own graphic element. accent="on": always orange (tone-aware, see .wm--on);
+            accent: lights up when its parent enters the viewport (footer). Geometry never changes, only the fill. */}
         <path className="wm__band" style={{ "--i": 0 } as React.CSSProperties} d="M0 0h78l-7.4 24H0z" />
         <path className="wm__band" style={{ "--i": 1 } as React.CSSProperties} d="M0 38h64l-7.4 24H0z" />
         <path className="wm__band" style={{ "--i": 2 } as React.CSSProperties} d="M0 76h78l-7.4 24H0z" />

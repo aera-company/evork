@@ -114,8 +114,8 @@ export function Worlds({ locale, t }: { locale: Locale; t: Dictionary }) {
                     <img src={`${asset("EVK_01_HERO_PRODUCT").cutout!.src.replace(".webp", "")}${skin}.webp`} alt="" loading="lazy" />
                   </span>
                   <span className="wd__cardtext">
+                    <span className="data wd__tag">{w.cardMain.note}</span>
                     <b>{w.cardMain.name}</b>
-                    <span className="data">{w.cardMain.note}</span>
                     <span className="data wd__cta">{w.cardMain.cta}</span>
                   </span>
                 </Link>
@@ -125,8 +125,8 @@ export function Worlds({ locale, t }: { locale: Locale; t: Dictionary }) {
                     <img src={line.src} alt={line.alt[locale]} width={line.width} height={line.height} loading="lazy" />
                   </span>
                   <span className="wd__cardtext">
+                    <span className="data wd__tag">{w.cardLine.note}</span>
                     <b>{w.lines[item.id as WorldId]}</b>
-                    <span className="data">{w.cardLine.note}</span>
                     <span className="data wd__cta">{w.cardLine.cta}</span>
                   </span>
                 </Link>

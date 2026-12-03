@@ -16,7 +16,8 @@ const num = (v: string) => {
 export function Tco({ locale, t }: { locale: Locale; t: Dictionary }) {
   const c = t.v2.tco;
   const s = c.sim;
-  const [v, setV] = useState({ pieces: "100", priceA: "200", lifeA: "12", priceB: "260", lifeB: "24" });
+  const EXAMPLE = { pieces: "100", priceA: "200", lifeA: "12", priceB: "260", lifeB: "24" };
+  const [v, setV] = useState(EXAMPLE);
   const set = (k: keyof typeof v) => (e: React.ChangeEvent<HTMLInputElement>) => setV((p) => ({ ...p, [k]: e.target.value }));
   const fmt = useMemo(() => new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US", { maximumFractionDigits: 2 }), [locale]);
 
@@ -28,10 +29,11 @@ export function Tco({ locale, t }: { locale: Locale; t: Dictionary }) {
   const a = row(v.priceA, v.lifeA), b = row(v.priceB, v.lifeB);
   const diff = Math.abs(a.year - b.year);
   const max = Math.max(a.year, b.year, 1);
+  const valid = pieces > 0 && a.year > 0 && b.year > 0;
   const field = (id: keyof typeof v, label: string) => (
     <label className="tco__field">
       <span className="data">{label}</span>
-      <input inputMode="decimal" value={v[id]} onChange={set(id)} aria-label={label} />
+      <input inputMode="decimal" value={v[id]} onChange={set(id)} aria-label={label} aria-invalid={num(v[id]) === 0} />
     </label>
   );
 
@@ -89,7 +91,9 @@ export function Tco({ locale, t }: { locale: Locale; t: Dictionary }) {
               </div>
             ))}
             <p className="tco__diff">
-              {diff < 0.005 ? (
+              {!valid ? (
+                s.invalid
+              ) : diff < 0.005 ? (
                 s.same
               ) : (
                 <>
@@ -102,8 +106,22 @@ export function Tco({ locale, t }: { locale: Locale; t: Dictionary }) {
               )}
             </p>
           </div>
+          <p className="data tco__formula">{s.formula}</p>
+          <div className="tco__assume">
+            <p className="data">{s.assumptionsTitle}</p>
+            <ul>
+              {s.assumptions.map((x) => (
+                <li key={x}>{x}</li>
+              ))}
+            </ul>
+          </div>
           <p className="data tco__note">{s.note}</p>
-          <p className="data tco__note">{s.hint}</p>
+          <p className="data tco__note">
+            {s.hint}{" "}
+            <button type="button" className="tco__reset" onClick={() => setV(EXAMPLE)}>
+              {s.reset}
+            </button>
+          </p>
         </div>
       </div>
     </section>

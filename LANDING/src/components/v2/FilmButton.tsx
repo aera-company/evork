@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type Props = { label: string; close: string; src: string; srcMobile?: string; poster?: string; meta?: string; variant?: "card" | "line" };
+type Props = { label: string; close: string; src: string; srcMobile?: string; poster?: string; meta?: string; variant?: "cta" | "line" };
 
 /**
  * "Watch the film": opens the campaign teaser with sound in a dialog. The file
@@ -15,7 +15,7 @@ export function FilmButton({ label, close, src, srcMobile, poster, meta, variant
 
   const open = () => {
     const vertical = srcMobile && window.matchMedia("(max-width: 820px) and (orientation: portrait)").matches;
-    setFile(vertical ? srcMobile : src);
+    setFile(vertical && srcMobile ? srcMobile : src);
     dialog.current?.showModal();
   };
   const shut = () => {
@@ -28,16 +28,12 @@ export function FilmButton({ label, close, src, srcMobile, poster, meta, variant
 
   return (
     <>
-      {variant === "card" ? (
-        // the entry to the film has to be found at a glance: a frame of it, a play mark, its length
-        <button type="button" className="film-card" onClick={open}>
-          <span className="film-card__thumb" style={poster ? { backgroundImage: `url(${poster})` } : undefined} aria-hidden="true">
-            <i />
-          </span>
-          <span className="film-card__text">
-            <b>{label}</b>
-            {meta && <span className="data">{meta}</span>}
-          </span>
+      {variant === "cta" ? (
+        // discreet, but findable at a glance: one orange play mark, the label, the length
+        <button type="button" className="film-cta" onClick={open}>
+          <i aria-hidden="true" />
+          <span className="data">{label}</span>
+          {meta && <span className="data film-cta__meta">{meta}</span>}
         </button>
       ) : (
         <button type="button" className="film-btn data" onClick={open}>

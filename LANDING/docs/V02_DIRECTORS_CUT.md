@@ -53,3 +53,22 @@ Três caminhos para o nome da plataforma de tecido. Nenhum foi verificado em bas
 - **Trilha do teaser**: o filme usa `Mechanical Revelation`. O mp3 não vai para o repositório, mas a música está embutida no vídeo publicado. Licença de uso público confirmada pelo responsável em 03/12/2026.
 - **Peso**: a cena do produto baixa 85 quadros (2,3 MB) quando se aproxima da tela, e o teaser (12 MB, ou 6,6 MB no celular) só é pedido no clique.
 - **Não medido**: Core Web Vitals, Safari e iOS reais, leitor de tela.
+
+## Final creative refinement (03/12/2026)
+
+Refino sobre o director's cut, sem reconstrução. Fallback: tag `v02-directors-cut`.
+
+| # | Capítulo | O que mudou |
+|---|---|---|
+| 01 | Marca | E laranja no wordmark do cabeçalho e do lockup da hero (`Wordmark accent="on"`). Laranja vivo no escuro, laranja profundo no mineral, carbono sobre a foto laranja (`data-tone="orange"`). Geometria intacta |
+| 02 | Hero | Loop sem emenda (o último plano funde de volta no primeiro), fusões suavizadas, véu mais firme atrás do lockup, profundidade com o cursor, CTA "Assista ao filme" com play laranja, filme atualizado para o corte 05 público |
+| 03 | Manifesto e conceito | Colagem em três planos de profundidade (longe escuro e pequeno, perto claro e grande), título sempre por cima. No conceito, saem as pastilhas: "fibra", "trama" e "peça" são preenchidas pela própria textura |
+| 04 | Quatro dimensões | O atributo vira o título grande (Tecido leve e confortável, Tecnologia antiodor, Resistência a chamas, Durabilidade estendida) e a linha de campanha desce para apoio. Cada painel fica preso por 0,7 tela a mais, legível em qualquer velocidade de scroll. "Built for more." com a trama preenchendo a letra. O 3× segue só na versão interna |
+| 05 | Performance humana | Mantido o KV laranja. Entra o KV da silhueta diante do disco (still nativo de 2,7K, não quadro do filme) como virada antes da área comercial, com "The future of work is woven." |
+| 06 | Engineered for the field | Cards viram pranchas fotográficas 4:5, maiores, sem caixa de vidro, com legenda, seta laranja e link para o produto ou o catálogo |
+| 07 | EVORK 01 | Hierarquia: EVORK 01 / Macacão industrial avançado. "Sob consulta" desce para perto do CTA, em escala secundária. Luz de estúdio dessaturada no lugar do gradiente. Vistas e cores trocam por fusão pura, sem deslize nem escala. Peça inteira visível nos estados estáveis |
+| 08 | Custo de uso | Simulador com fórmula à vista, hipóteses explícitas, validação de campos e botão de restaurar exemplo. Entra "Potencial de eficiência operacional" |
+| 09 | Encerramento | Ordem: silhueta, custo de uso, contato (bloco comercial claro), fibras com o E, rodapé monumental. O fechamento perdeu a segunda lista de links e o CTA duplicado |
+| 10 | Global | Nenhum microtexto abaixo de 11 px, cinzas mais claros, número de capítulo antigo removido do contato |
+
+O que não foi feito nesta rodada: versão vertical do corte 05 do filme, teste em Safari e iOS reais, Core Web Vitals.

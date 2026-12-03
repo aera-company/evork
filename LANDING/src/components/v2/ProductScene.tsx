@@ -212,11 +212,8 @@ export function ProductScene({ locale, t }: { locale: Locale; t: Dictionary }) {
           <div className="ps__head">
             <p className="data">{p5.label}</p>
             <h2 className="display">{p5.name}</h2>
+            <p className="ps__sub">{p5.sub}</p>
             <p className="ps__desc">{p5.desc}</p>
-          </div>
-          <div className="ps__price">
-            <p className="display">{p5.price}</p>
-            <p className="data">{p5.priceNote}</p>
           </div>
           <div className="ps__features">
             <ol>
@@ -258,6 +255,9 @@ export function ProductScene({ locale, t }: { locale: Locale; t: Dictionary }) {
             <Link className="btn btn--solid ps__cta" href={`/${locale}#contact`}>
               {p5.cta}
             </Link>
+            <p className="data ps__terms">
+              {p5.price} · {p5.priceNote}
+            </p>
             <p className="data ps__cnote">{p5.colorNote}</p>
           </div>
           <SlotTag slot="productTurn" label={t.v2.slot.turn} pending={t.v2.slot.pending} className="ps__slot" />

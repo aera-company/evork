@@ -7,7 +7,7 @@ import { clamp01, onScrollFrame, prefersReducedMotion } from "@/lib/scroll";
 
 /**
  * Scene 3. A short paragraph that lights up word by word with the scroll,
- * with small image chips set inside the sentence, and a floating disc of
+ * three key words filled with the textile itself, and a floating disc of
  * fiber whose glow grows as the text completes.
  */
 const CHIP: Record<string, string> = {
@@ -19,9 +19,11 @@ const CHIP: Record<string, string> = {
 export function Concept({ t }: { t: Dictionary }) {
   const ref = useRef<HTMLElement>(null);
   const c = t.v2.concept;
-  // after a chip: comma, space, full stop (the sentence has three chips)
-  const after = [", ", " ", ". "];
-  const words = c.parts.flatMap((p, k) => [...p.t.split(" ").map((w) => ({ w, chip: "", end: "" })), ...(p.chip ? [{ w: "", chip: p.chip, end: after[k] ?? " " }] : [])]);
+  // the three key words carry the material itself: the texture fills the letters (same device as the film)
+  const words = c.parts.flatMap((p) => [
+    ...p.t.split(" ").map((w) => ({ w, tex: "", end: "" })),
+    ...(p.w ? [{ w: p.w, tex: p.tex, end: p.end }] : []),
+  ]);
   const total = words.length;
 
   useEffect(() => {
@@ -49,12 +51,14 @@ export function Concept({ t }: { t: Dictionary }) {
           <p className="cp__para">
             {words.map((x, i) => {
               const style = { "--i": i } as CSSProperties;
-              if (x.chip) {
-                const a = asset(CHIP[x.chip]);
+              if (x.tex) {
+                const a = asset(CHIP[x.tex]);
                 return (
-                  <span key={i} className="cp__w cp__chipwrap" style={style}>
-                    <span className="cp__chip" data-chip={x.chip} style={{ backgroundImage: `url(${a.cutout?.src ?? a.src})` }} aria-hidden="true" />
-                    {x.end}
+                  <span key={i} className="cp__w" style={style}>
+                    <span className="cp__tex" data-tex={x.tex} style={{ backgroundImage: `url(${a.src})` }}>
+                      {x.w}
+                    </span>
+                    {x.end}{" "}
                   </span>
                 );
               }

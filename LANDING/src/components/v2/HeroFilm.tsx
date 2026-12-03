@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { asset } from "@/content/assets";
 import type { Dictionary } from "@/content/i18n";
@@ -25,6 +25,36 @@ export function HeroFilm({ t }: { t: Dictionary }) {
   const weave = asset("EVK_05_FABRIC_ARCHITECTURE").src;
   const fiber = asset("EVK_06_FIBER_STRUCTURE").src;
 
+  // depth: the film and the lockup drift a few pixels in opposite directions with the pointer
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = root.current;
+    if (!el || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, running = false;
+    const tick = () => {
+      cx += (tx - cx) * 0.06;
+      cy += (ty - cy) * 0.06;
+      el.style.setProperty("--px", cx.toFixed(4));
+      el.style.setProperty("--py", cy.toFixed(4));
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.002) raf = requestAnimationFrame(tick);
+      else running = false;
+    };
+    const move = (e: PointerEvent) => {
+      if (window.scrollY > window.innerHeight) return;
+      tx = (e.clientX / window.innerWidth - 0.5) * 2;
+      ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      if (!running) {
+        running = true;
+        raf = requestAnimationFrame(tick);
+      }
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("pointermove", move);
+    };
+  }, []);
+
   const toggle = () => {
     const v = video.current;
     if (!v) return;
@@ -33,7 +63,7 @@ export function HeroFilm({ t }: { t: Dictionary }) {
   };
 
   return (
-    <section className="v2hero" data-tone="dark" aria-label="EVORK. Work evolved.">
+    <section ref={root} className="v2hero" data-tone="dark" aria-label="EVORK. Work evolved.">
       <div className="v2hero__media" aria-hidden="true">
         {film.src ? (
           <>
@@ -72,7 +102,7 @@ export function HeroFilm({ t }: { t: Dictionary }) {
           <span>{h.year}</span>
         </p>
         <h1 className="v2hero__title">
-          <Wordmark />
+          <Wordmark accent="on" />
           <span className="v2hero__slash" aria-hidden="true" />
           <span className="v2hero__line">{h.line}</span>
         </h1>
@@ -80,7 +110,7 @@ export function HeroFilm({ t }: { t: Dictionary }) {
           {h.sub}
           <span>{h.sub2}</span>
         </p>
-        <FilmButton variant="card" label={h.film} meta={h.filmMeta} close={h.filmClose} src="/media/v2/teaser.mp4" srcMobile="/media/v2/teaser-vertical.mp4" poster="/media/v2/teaser-poster.webp" />
+        <FilmButton variant="cta" label={h.film} meta={h.filmMeta} close={h.filmClose} src="/media/v2/teaser.mp4" poster="/media/v2/teaser-poster.webp" />
       </div>
 
       <div className="v2hero__foot data">

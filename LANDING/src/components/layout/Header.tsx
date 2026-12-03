@@ -67,7 +67,7 @@ export function Header({ locale, t }: Props) {
       </a>
       <header ref={bar} className="site-header data" data-tone="dark">
         <Link className="site-header__brand" href={base} aria-label={t.home}>
-          <Wordmark />
+          <Wordmark accent="on" />
         </Link>
         <nav className="site-nav" aria-label="Primary">
           {links.slice(0, 4).map((l) => (

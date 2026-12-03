@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
 import { asset } from "@/content/assets";
 import type { Dictionary, Locale } from "@/content/i18n";
 import { slots, type Slot } from "@/content/slots";
@@ -25,7 +24,7 @@ const mix = (t: number) => {
 const inMark = (x: number, y: number) =>
   BANDS.some(([y0, xr]) => y >= y0 && y <= y0 + 24 && x >= 0 && x <= xr - ((y - y0) / 24) * 7.4);
 
-export function Finale({ locale, t }: { locale: Locale; t: Dictionary }) {
+export function Finale({ t }: { locale: Locale; t: Dictionary }) {
   const section = useRef<HTMLElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const f = t.v2.finale;
@@ -141,17 +140,9 @@ export function Finale({ locale, t }: { locale: Locale; t: Dictionary }) {
         <h2 className="display">{f.line}</h2>
         <p className="fn__sub">{f.sub}</p>
         <div className="fn__actions">
-          <Link className="btn btn--solid" href={`/${locale}#contact`}>
-            {f.cta}
-          </Link>
-          <FilmButton label={t.v2.hero.film} close={t.v2.hero.filmClose} src="/media/v2/teaser.mp4" srcMobile="/media/v2/teaser-vertical.mp4" poster="/media/v2/teaser-poster.webp" />
+          <FilmButton label={t.v2.hero.film} close={t.v2.hero.filmClose} src="/media/v2/teaser.mp4" poster="/media/v2/teaser-poster.webp" />
         </div>
       </div>
-      <nav className="fn__links data" aria-label={f.catalog}>
-        <Link href={`/${locale}/products`}>{f.catalog}</Link>
-        <Link href={`/${locale}/products/evork-01`}>{f.product}</Link>
-        <Link href={`/${locale}/v01`}>{f.archive}</Link>
-      </nav>
       <SlotTag slot="finaleLoop" label={t.v2.slot.loop} pending={t.v2.slot.pending} className="fn__slot" />
     </section>
   );

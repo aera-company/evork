@@ -3,7 +3,7 @@ import { Contact } from "@/components/sections/Contact";
 import { Concept } from "@/components/v2/Concept";
 import { Finale } from "@/components/v2/Finale";
 import { HeroFilm } from "@/components/v2/HeroFilm";
-import { HumanMoment } from "@/components/v2/HumanMoment";
+import { HumanMoment, SilhouetteMoment } from "@/components/v2/HumanMoment";
 import { Manifesto } from "@/components/v2/Manifesto";
 import { Performance } from "@/components/v2/Performance";
 import { ProductScene } from "@/components/v2/ProductScene";
@@ -30,9 +30,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <HumanMoment t={t} />
       <Worlds locale={locale} t={t} />
       <ProductScene locale={locale} t={t} />
+      <SilhouetteMoment t={t} />
       <Tco locale={locale} t={t} />
+      <Contact t={t} theme="mineral" />
       <Finale locale={locale} t={t} />
-      <Contact t={t} theme="deep" />
     </main>
   );
 }

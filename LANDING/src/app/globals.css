@@ -381,8 +381,21 @@ img {
   transition: color var(--d-base) var(--ease-seam);
   pointer-events: none;
 }
-.site-header[data-tone="light"] {
+.site-header[data-tone="light"],
+.site-header[data-tone="orange"] {
   color: var(--carbon);
+}
+/* the orange E keeps its contrast on every ground: signal orange on dark, deep orange on
+   mineral, and carbon when the page itself is orange */
+.wm--on .wm__band {
+  fill: var(--wm-accent, var(--orange));
+  transition: fill var(--d-base) var(--ease-seam);
+}
+.site-header[data-tone="light"] {
+  --wm-accent: var(--orange-deep);
+}
+.site-header[data-tone="orange"] {
+  --wm-accent: currentColor;
 }
 .site-header > * {
   pointer-events: auto;
